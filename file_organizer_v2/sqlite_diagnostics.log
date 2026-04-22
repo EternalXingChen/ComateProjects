@@ -1,0 +1,29 @@
+=== SQLite诊断日志 [2026-04-22 16:54:14] ===
+【检查1: 数据库文件】
+  ✓ 数据库文件存在
+  文件大小: 32768 bytes
+  最后修改: Wed Apr 22 16:37:02 CST 2026
+【检查2: SQLite驱动】
+  ✓ SQLite JDBC驱动类已加载
+【检查3: 表结构检查】
+  ✓ 找到表: file_records
+  表结构SQL: CREATE TABLE file_records (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    file_path TEXT NOT NULL,
+    file_name TEXT NOT NULL,
+    file_size INTEGER NOT NULL,
+    md5_hash TEXT NOT NULL,
+    file_type TEXT,
+    processed_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    moved BOOLEAN DEFAULT 0,
+    target_path TEXT,
+    UNIQUE(file_path, file_name)
+)
+  检查新字段:
+    - duplicate_count: ✗ 缺失
+    - duplicate_info: ✗ 缺失
+    - is_shortest: ✗ 缺失
+  ✗ 数据库表结构不完整或使用旧结构
+  这可能导致扫描时的SQLite异常
+  解决方案：删除数据库文件，让程序重新创建
+=== 诊断日志结束 ===
